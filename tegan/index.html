@@ -495,4 +495,33 @@ function frame(t){requestAnimationFrame(frame);const dt=Math.min(.05,(t-last)/10
 }
 requestAnimationFrame(frame);
 window.__t={flip:doFlip,set:o=>{if('E'in o){E=o.E;touched=true}if('f'in o)freq=o.f;if('th'in o)th=o.th},open:()=>lock&&open(lock),state:()=>({w:+M.w.toFixed(2),th:+th.toFixed(2),on:M.on,E,crt,freq,lock:lock&&lock.n,combo:combo&&combo.f,hold})};
-</script></body></html>
+</script>
+<script>
+if(location.search=='?lost')(()=>{
+ document.title='66.6 MHz | Kağan Kurubaş';
+ const st=document.createElement('style');
+ st.textContent='#hint,#deck .st{display:none!important}#sinsi{position:fixed;z-index:2;pointer-events:none;overflow:hidden;background:#0b0803}#sinsi img{position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;opacity:0;transition:opacity 1.2s}#sinsi canvas{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen;image-rendering:pixelated;transition:opacity 1.2s}#sinsi b{position:absolute;left:0;right:0;top:5%;text-align:center;color:#ffd966;font:600 max(8px,calc(var(--s)*13px)) ui-monospace,monospace;text-shadow:0 0 6px #ffb514}#sinsi::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(#0000 0 2px,#0003 2px 3px);box-shadow:inset 0 0 14px #000}#lost{position:fixed;left:0;right:0;bottom:var(--hint,90px);z-index:2;text-align:center;padding:0 20px;pointer-events:none;font:500 14px/1.6 ui-monospace,monospace;color:#F5C518;text-shadow:0 0 10px #f5a018;opacity:0;transition:opacity .8s}#lost small{display:block;color:#a99f97;text-shadow:none}';
+ document.head.appendChild(st);
+ const d=document.createElement('div');d.id='sinsi';d.innerHTML='<img src="sinsi.webp" alt="Sinsi, a white weasel"><canvas width="48" height="48"></canvas><b></b>';
+ const m=document.createElement('div');m.id='lost';m.innerHTML="you weren't supposed to find this frequency.<small>turn the crank to go home</small>";
+ document.body.insertBefore(d,document.getElementById('panel'));document.body.appendChild(m);
+ const im=d.querySelector('img'),c=d.querySelector('canvas'),q=c.getContext('2d'),f=d.querySelector('b'),px=q.createImageData(48,48);
+ let t0=performance.now(),mx=0,my=0,x=0,y=0,gone=0,last=0;
+ const look=e=>{mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1};
+ addEventListener('pointermove',look);addEventListener('pointerdown',look);
+ function loop(now){const t=(now-t0)/1000,r=d.style;
+  r.left=(OX+CRT.x*S)+'px';r.top=(OY+CRT.y*S)+'px';r.width=CRT.w*S+'px';r.height=CRT.h*S+'px';r.borderRadius=26*S+'px';r.setProperty('--s',S);
+  const k=Math.min(1,t/2),e=k*k*(3-2*k);f.textContent=(88.6-22*e).toFixed(1)+' MHz';
+  ndl.style.left=Math.max(0,(1-e)*3)+'%';
+  if(now-last>70){last=now;for(let i=0;i<px.data.length;i+=4){const v=Math.random()*190;px.data[i]=v;px.data[i+1]=v*.66;px.data[i+2]=v*.1;px.data[i+3]=255}q.putImageData(px,0,0)}
+  if(!gone){if(t>2){im.style.opacity=.94+Math.random()*.06;c.style.opacity=.1;m.style.opacity=1}
+   x+=(mx-x)*.06;y+=(my-y)*.06;im.style.transform='translate('+x*4.5+'%,'+y*3.5+'%) rotate('+x*3+'deg)';
+   if(t>1&&(E>.08||vel>.03)){gone=now;m.style.opacity=0}}
+  else{const g=(now-gone)/1000,a=Math.min(1,g/.38),b=Math.max(0,Math.min(1,(g-1.5)/.35)),u=a*a;
+   im.style.transition='none';im.style.opacity=1-b;im.style.transform='translate('+(u*74)+'%,'+(-u*12+b*30)+'%)';c.style.opacity=.1+b*.6;
+   if(g>2.3){location.replace('/');return}}
+  requestAnimationFrame(loop)}
+ requestAnimationFrame(loop);
+})();
+</script>
+</body></html>
