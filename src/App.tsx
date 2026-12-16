@@ -1,93 +1,8 @@
-import React from 'react';
 import { useRouter } from './hooks/useRouter';
-import { usePageMetadata, type PageMetadataConfig } from './hooks/usePageMetadata';
-import { Header } from './components/Header';
-import { Hero } from './components/Hero';
-import { SelectedWork } from './components/SelectedWork';
-import { About } from './components/About';
-import { BeyondEngineering } from './components/BeyondEngineering';
-import { Contact } from './components/Contact';
-import { Footer } from './components/Footer';
 import { HabittoCaseStudy } from './pages/HabittoCaseStudy';
 import { PlugvanCaseStudy } from './pages/PlugvanCaseStudy';
 import { BookShelfCaseStudy } from './pages/BookShelfCaseStudy';
 import { NotFoundPage } from './pages/NotFoundPage';
-
-const homepageMetadata: PageMetadataConfig = {
-  title: 'Kağan Kurubaş — Computer Engineer | Product, AI & Game Development',
-  description: 'Computer engineer building products, AI/backend systems, and interactive experiences across React, Python, Unity, and C#.',
-  canonical: 'https://kagankurubas.github.io/',
-  robots: 'index, follow',
-  ogType: 'website',
-  ogTitle: 'Kağan Kurubaş — Computer Engineer | Product, AI & Game Development',
-  ogDescription: 'Computer engineer building products, AI/backend systems, and interactive experiences across React, Python, Unity, and C#.',
-  ogUrl: 'https://kagankurubas.github.io/',
-  ogImage: 'https://kagankurubas.github.io/og/home.png',
-  ogImageAlt: 'Kağan Kurubaş — Computer Engineer & Game Developer Portfolio',
-  twitterCard: 'summary_large_image',
-  twitterTitle: 'Kağan Kurubaş — Computer Engineer | Product, AI & Game Development',
-  twitterDescription: 'Computer engineer building products, AI/backend systems, and interactive experiences across React, Python, Unity, and C#.',
-  twitterImage: 'https://kagankurubas.github.io/og/home.png',
-  twitterImageAlt: 'Kağan Kurubaş — Computer Engineer & Game Developer Portfolio',
-  structuredData: {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'Person',
-        '@id': 'https://kagankurubas.github.io/#person',
-        'name': 'Nuri Kağan Kurubaş',
-        'alternateName': 'Kağan Kurubaş',
-        'jobTitle': 'Computer Engineer & Game Developer',
-        'url': 'https://kagankurubas.github.io/',
-        'sameAs': [
-          'https://github.com/kagankurubas',
-          'https://www.linkedin.com/in/kagankurubas/'
-        ],
-        'knowsAbout': [
-          'React',
-          'Supabase',
-          'Python',
-          'Unity',
-          'C#',
-          'Unreal Engine 5',
-          'C++',
-          'Model Context Protocol',
-          'Systems Engineering'
-        ]
-      },
-      {
-        '@type': 'WebSite',
-        '@id': 'https://kagankurubas.github.io/#website',
-        'url': 'https://kagankurubas.github.io/',
-        'name': 'Kağan Kurubaş Portfolio',
-        'publisher': {
-          '@id': 'https://kagankurubas.github.io/#person'
-        }
-      }
-    ]
-  }
-};
-
-const HomePageView: React.FC<{ onNavigate: (path: string, hash?: string) => void }> = ({ onNavigate }) => {
-  usePageMetadata(homepageMetadata);
-
-  return (
-    <>
-      <Header />
-      <main id="top">
-        <Hero />
-        <SelectedWork onNavigate={onNavigate} />
-        <div className="section-divider-rhythm" aria-hidden="true">
-          <span className="section-divider-node"></span>
-        </div>
-        <About />
-        <BeyondEngineering />
-        <Contact />
-      </main>
-      <Footer />
-    </>
-  );
-};
 
 function App() {
   const { currentPath, navigate } = useRouter();
@@ -105,8 +20,10 @@ function App() {
     return <BookShelfCaseStudy onNavigate={navigate} />;
   }
 
+  // The homepage is the static Tegan page (tegan/index.html), so leave the SPA with a full load.
   if (currentPath === '/') {
-    return <HomePageView onNavigate={navigate} />;
+    window.location.replace('/');
+    return null;
   }
 
   // Unrecognized route fallback

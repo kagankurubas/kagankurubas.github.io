@@ -177,3 +177,9 @@ for (const legacy of legacyRoutes) {
   }
   writeRoute(legacy.path, html, `redirect ${legacy.path} -> ${legacy.target}`);
 }
+
+// The React build serves the case studies and the 404 fallback from app.html;
+// the homepage itself is the static Tegan page.
+fs.renameSync(templatePath, path.join(distDir, 'app.html'));
+fs.copyFileSync(path.resolve(__dirname, '../tegan/index.html'), templatePath);
+console.log('[generate-route-html] Homepage: tegan/index.html -> dist/index.html');
