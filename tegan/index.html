@@ -108,6 +108,11 @@ body{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:trans
 #cv:hover,#cv:focus-visible{border-color:#F5C518;outline:none}
 #panel.open~#cv{display:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (min-width:680px){
+#panel.filed{isolation:isolate}
+#panel.filed::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--bg) center/cover;filter:brightness(.8)}
+#panel.filed #box.file{max-width:720px;-webkit-mask-image:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000);mask-image:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000)}
+}
 </style></head><body>
 <canvas id="c" aria-label="Tegan field radio"></canvas>
 <nav id="deck"><div id="bez"><i></i><i></i><i></i><i></i><div id="glass"><div id="scale"><div id="ticks"></div><div id="needle"></div></div></div>
@@ -337,7 +342,7 @@ Plugvan:()=>{
 function fileOpen(p){box.className='file';box.innerHTML=FILES[p.n]();
  box.querySelectorAll('.pic').forEach(b=>b.onclick=()=>{const l=document.createElement('button');l.id='lb';l.setAttribute('aria-label','Close image');const im=new Image();im.src=b.dataset.src;im.alt='';l.appendChild(im);l.onclick=()=>l.remove();panel.appendChild(l);l.focus()});
  const b=document.createElement('button');b.className='backbtn';b.textContent='Back to the device';b.onclick=close;box.appendChild(b);
- box.style.maxHeight='';box.style.overflowY='';panel.classList.add('open','filed');box.scrollTop=0}
+ panel.style.setProperty('--bg','url("'+box.querySelector('.plate .top').src.replace(/_p1\.webp.*/,'_wide.webp')+'")');box.style.maxHeight='';box.style.overflowY='';panel.classList.add('open','filed');box.scrollTop=0}
 function open(p){box.className='';diving=p;setTimeout(()=>{if(diving===p)(FILES[p.n]?fileOpen(p):show([p]))},750)}
 function close(){panel.classList.remove('open','card','filed');document.getElementById('lb')?.remove();diving=null}
 document.getElementById('list').onclick=()=>{box.className='';diving={};show(P,true)};
