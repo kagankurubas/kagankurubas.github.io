@@ -1,0 +1,5 @@
+bookshelf: BookFlip SFX, OpenGameArt (CC0)
+coilroom: FreePats clean electric guitar (CC0), processed with Coilroom's rotary effect
+plugvan: plug sound by JARASNAT, Pixabay Content License; engine by craigsmith, freesound.org/s/438054 (CC0)
+bardic: "lute 7 renaissance classical sequence", soundcamp.org (Creative Commons), trimmed, delay and reverb added
+orrery: astronomical clock by Vurca, freesound.org/s/315753 (CC0); music box note by rbnuser, freesound.org/s/347423 (CC0)

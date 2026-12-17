@@ -238,7 +238,18 @@ function audio(){if(ac)return;ac=new (window.AudioContext||window.webkitAudioCon
  nz=ac.createGain();nz.gain.value=0;s.connect(bp).connect(nz).connect(ac.destination);s.start();
  const o=ac.createOscillator();tone=ac.createGain();tone.gain.value=0;o.frequency.value=220;o.connect(tone).connect(ac.destination);o.start();
  dyn=ac.createOscillator();dyn.type='sawtooth';const lp=ac.createBiquadFilter();lp.frequency.value=600;
- dynG=ac.createGain();dynG.gain.value=0;dyn.connect(lp).connect(dynG).connect(ac.destination);dyn.start()}
+ dynG=ac.createGain();dynG.gain.value=0;dyn.connect(lp).connect(dynG).connect(ac.destination);dyn.start();loadSnd()}
+/* station sounds: play once after a short dwell on a locked channel, fade out on leave */
+const SND={'90.6':'bookshelf','94.3':'coilroom','98.0':'plugvan','101.7':'bardic','105.3':'orrery'},sb={};
+let sp=null,sk=null,st=0;
+function loadSnd(){for(const k in SND)fetch('snd/'+SND[k]+'.mp3').then(r=>r.arrayBuffer()).then(b=>ac.decodeAudioData(b)).then(b=>sb[k]=b).catch(()=>{})}
+function station(dt){const k=lock&&!muted&&!diving&&!back?lock.f.toFixed(1):null,T=ac.currentTime;
+ if(k!==sk){sk=k;st=0;if(sp){const q=sp;sp=null;q.g.gain.cancelScheduledValues(T);q.g.gain.setTargetAtTime(0,T,.08);q.s.stop(T+.6)}}
+ if(!k||sp||st<0||!sb[k]||ac.state!=='running')return;
+ st+=dt;if(st<.3)return;st=-1;
+ const s=ac.createBufferSource(),g=ac.createGain();s.buffer=sb[k];
+ g.gain.setValueAtTime(0,T);g.gain.linearRampToValueAtTime(.55,T+.18);s.connect(g).connect(ac.destination);s.start();
+ const me=sp={s,g};s.onended=()=>{if(sp===me)sp=null}}
 function click(){if(!ac||muted)return;const o=ac.createOscillator(),q=ac.createGain();o.type='square';o.frequency.value=1400;
  q.gain.setValueAtTime(.025,ac.currentTime);q.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+.03);o.connect(q).connect(ac.destination);o.start();o.stop(ac.currentTime+.04)}
 const snd=document.getElementById('snd');
@@ -450,8 +461,8 @@ function frame(t){requestAnimationFrame(frame);const dt=Math.min(.05,(t-last)/10
  deck.style.setProperty('--lit',master.toFixed(2));ndl.style.left=(freq-88)*5+'%';
  keys.forEach((b,i)=>b.classList.toggle('sel',(target||lock)===P[i]));
  dive+=((diving&&diving.n?1:0)-dive)*Math.min(1,dt*4.5);
- if(ac){const m=muted||diving?0:1,T=ac.currentTime;
-  nz.gain.setTargetAtTime(m*crt*.09*(1-Math.max(sig,combo?hold:0)*.95),T,.06);tone.gain.setTargetAtTime(m*(lock||(combo&&hold>=1)?.035:0),T,.1);
+ if(ac){station(dt);const m=muted||diving?0:1,T=ac.currentTime;
+  nz.gain.setTargetAtTime(m*crt*.09*(1-Math.max(sig,combo?hold:0)*.95),T,.06);tone.gain.setTargetAtTime(m*(lock||(combo&&hold>=1)?(sp?.008:.035):0),T,.1);
   dynG.gain.setTargetAtTime(m*Math.min(.05,vel*.35),T,.05);dyn.frequency.setTargetAtTime(70+vel*900,T,.05)}
  hint.textContent=diving?'':back?(fp>=1?'Tap the plate · tap the handle to turn back':''):E<.12?'Turn the yellow crank':E<.9?(auto||M.on?'Warming up…':'A bit more'):crt<.9?'':lock?(lock.soon?'Coming soon':'Tap again for the case study'):combo?(hold>=1?combo.t:'Two signals at once… hold here'):'Pick a project, or tap the handle to turn it around';
  g.setTransform(DPR,0,0,DPR,0,0);
